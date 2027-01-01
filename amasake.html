@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>第1問 / 全10問</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --ink: #1a2230;
+      --ink-sub: #536073;
+      --accent: #1d3b6b;
+      --accent-hover: #284f8e;
+      --accent-soft: #eaf0fa;
+      --gold-bg: #fdf7e7;
+      --gold-border: #e5cb8d;
+      --border: #d7dee8;
+      --ok-bg: #eaf6ef;
+      --ok-ink: #1b5e3a;
+      --ok-border: #9bd0b2;
+      --err-bg: #fdf0ef;
+      --err-ink: #9c2b23;
+      --err-border: #e4aba6;
+      --font-sans: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+      --font-serif: "Hiragino Mincho ProN", "Yu Mincho", "Times New Roman", serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      line-height: 1.78;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    .page-wrap {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 20px 14px 44px;
+    }
+
+    .top-banner {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--accent);
+      border-radius: 10px;
+      padding: 15px 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 16px rgba(24, 39, 66, 0.06);
+    }
+
+    .top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .progress-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--accent);
+      color: #ffffff;
+      font-family: var(--font-mono);
+      font-size: 0.86rem;
+      font-weight: 700;
+      padding: 4px 13px;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
+    }
+
+    .solved-summary {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--ink-sub);
+      font-family: var(--font-mono);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: #e3e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 11px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #1d3b6b, #3a6bb5);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .q-nav-grid {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      gap: 5px;
+      margin-bottom: 12px;
+    }
+
+    .q-nav-item {
+      appearance: none;
+      background: #f5f7fa;
+      color: var(--ink-sub);
+      border: 1px solid #cfd8e4;
+      border-radius: 6px;
+      padding: 5px 0;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+
+    .q-nav-item:hover {
+      background: #e9eff8;
+      border-color: #8fa6c9;
+      color: var(--ink);
+    }
+
+    .q-nav-item.solved {
+      background: var(--ok-bg);
+      color: var(--ok-ink);
+      border-color: var(--ok-border);
+    }
+
+    .q-nav-item.current {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .prize-notice {
+      background: var(--gold-bg);
+      border: 1px solid var(--gold-border);
+      border-left: 4px solid #c6922c;
+      border-radius: 6px;
+      padding: 9px 13px;
+      font-size: 0.86rem;
+      color: #5c4112;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 22px 22px 24px;
+      box-shadow: 0 6px 22px rgba(24, 39, 66, 0.07);
+    }
+
+    .q-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #e6ebf2;
+    }
+
+    .q-meta-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .q-number-heading {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 1.28rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .solved-pill {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--ok-ink);
+      background: var(--ok-bg);
+      border: 1px solid var(--ok-border);
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .q-field-tag {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid #c4d5ee;
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+
+    .q-body {
+      font-family: var(--font-serif);
+      font-size: 1.02rem;
+      line-height: 1.95;
+      color: #1f2633;
+      margin: 12px 0 18px;
+    }
+
+    .q-body p {
+      margin: 0 0 12px;
+    }
+
+    .q-body p:last-child {
+      margin-bottom: 0;
+    }
+
+    .math-block {
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding: 10px 12px;
+      margin: 12px 0;
+      background: #f8fafc;
+      border: 1px solid #e3e9f2;
+      border-radius: 6px;
+      text-align: center;
+    }
+
+    .format-box {
+      background: #f6f8fb;
+      border: 1px solid #d9e2ee;
+      border-left: 3px solid var(--accent);
+      border-radius: 6px;
+      padding: 10px 13px;
+      margin-bottom: 16px;
+      font-size: 0.85rem;
+      color: var(--ink-sub);
+    }
+
+    .format-box strong {
+      color: var(--ink);
+    }
+
+    .format-box code {
+      font-family: var(--font-mono);
+      background: #e9eff7;
+      color: #18325c;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-size: 0.84rem;
+    }
+
+    .answer-form {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: stretch;
+    }
+
+    .answer-input {
+      flex: 1 1 220px;
+      padding: 11px 14px;
+      font-family: var(--font-mono);
+      font-size: 1rem;
+      color: var(--ink);
+      background: #ffffff;
+      border: 2px solid #c2cddc;
+      border-radius: 7px;
+      transition: border-color 0.18s, box-shadow 0.18s;
+    }
+
+    .answer-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(29, 59, 107, 0.15);
+    }
+
+    .answer-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-submit {
+      background: var(--accent);
+      color: #ffffff;
+      border: none;
+      border-radius: 7px;
+      padding: 11px 22px;
+      font-size: 0.94rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      transition: background 0.18s, transform 0.1s;
+    }
+
+    .btn-submit:hover:not(:disabled) {
+      background: var(--accent-hover);
+    }
+
+    .btn-submit:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    .btn-submit:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-skip {
+      background: #eef2f7;
+      color: #2f3c4f;
+      border: 1px solid #b9c5d6;
+      border-radius: 7px;
+      padding: 11px 16px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.18s, border-color 0.18s, transform 0.1s;
+    }
+
+    .btn-skip:hover:not(:disabled) {
+      background: #e1e8f2;
+      border-color: #8fa2bf;
+    }
+
+    .btn-skip:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    .btn-skip:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .feedback {
+      margin-top: 14px;
+      padding: 10px 14px;
+      border-radius: 7px;
+      font-size: 0.88rem;
+      display: none;
+    }
+
+    .feedback.error {
+      display: block;
+      background: var(--err-bg);
+      color: var(--err-ink);
+      border: 1px solid var(--err-border);
+    }
+
+    .feedback.success {
+      display: block;
+      background: var(--ok-bg);
+      color: var(--ok-ink);
+      border: 1px solid var(--ok-border);
+      font-weight: 700;
+    }
+
+    .footer-nav {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 0.8rem;
+      color: var(--ink-sub);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--ink-sub);
+      border: 1px solid #cbd4e1;
+      border-radius: 6px;
+      padding: 5px 11px;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+
+    .btn-ghost:hover {
+      background: #eef2f7;
+      color: var(--ink);
+    }
+
+    /* 賞品表示画面 */
+    .reward-header {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .reward-badge {
+      display: inline-block;
+      background: #1b5e3a;
+      color: #ffffff;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      padding: 4px 14px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .reward-title {
+      margin: 0 0 8px;
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      color: var(--ink);
+    }
+
+    .reward-sub {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--ink-sub);
+    }
+
+    .reward-image-box {
+      background: #111111;
+      border-radius: 10px;
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.22);
+    }
+
+    .reward-image-box img {
+      display: block;
+      max-width: 100%;
+      max-height: 75vh;
+      max-height: 75dvh;
+      width: auto;
+      height: auto;
+      border-radius: 6px;
+      object-fit: contain;
+    }
+
+    @media (max-width: 600px) {
+      .page-wrap {
+        padding: 12px 10px 32px;
+      }
+      .top-banner {
+        padding: 13px 14px;
+      }
+      .q-nav-grid {
+        grid-template-columns: repeat(5, 1fr);
+      }
+      .card {
+        padding: 16px 14px 18px;
+      }
+      .q-number-heading {
+        font-size: 1.12rem;
+      }
+      .q-body {
+        font-size: 0.96rem;
+      }
+      .answer-input {
+        font-size: 16px;
+      }
+      .answer-actions {
+        width: 100%;
+      }
+      .btn-submit, .btn-skip {
+        flex: 1 1 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-wrap" id="app"></main>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const STORAGE_KEY = "amasake_math_challenge_v1";
+      const SALT = "amasake_grad_math_2027_v1:";
+
+      // 純JS SHA-256（file:// や非HTTPS環境でも確実に動作させるため内蔵）
+      function sha256(str) {
+        const bytes = new TextEncoder().encode(str);
+        const K = [
+          0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+          0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+          0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+          0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+          0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+          0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+          0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+          0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2
+        ];
+        const H = [
+          0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a,
+          0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19
+        ];
+
+        const bitLen = bytes.length * 8;
+        const paddedLen = Math.ceil((bytes.length + 9) / 64) * 64;
+        const buf = new Uint8Array(paddedLen);
+        buf.set(bytes);
+        buf[bytes.length] = 0x80;
+        const view = new DataView(buf.buffer);
+        view.setUint32(paddedLen - 8, Math.floor(bitLen / 0x100000000), false);
+        view.setUint32(paddedLen - 4, bitLen >>> 0, false);
+
+        const W = new Uint32Array(64);
+        for (let offset = 0; offset < paddedLen; offset += 64) {
+          for (let i = 0; i < 16; i++) {
+            W[i] = view.getUint32(offset + i * 4, false);
+          }
+          for (let i = 16; i < 64; i++) {
+            const s0 = ((W[i - 15] >>> 7) | (W[i - 15] << 25)) ^ ((W[i - 15] >>> 18) | (W[i - 15] << 14)) ^ (W[i - 15] >>> 3);
+            const s1 = ((W[i - 2] >>> 17) | (W[i - 2] << 15)) ^ ((W[i - 2] >>> 19) | (W[i - 2] << 13)) ^ (W[i - 2] >>> 10);
+            W[i] = (W[i - 16] + s0 + W[i - 7] + s1) >>> 0;
+          }
+
+          let a = H[0], b = H[1], c = H[2], d = H[3];
+          let e = H[4], f = H[5], g = H[6], h = H[7];
+
+          for (let i = 0; i < 64; i++) {
+            const S1 = ((e >>> 6) | (e << 26)) ^ ((e >>> 11) | (e << 21)) ^ ((e >>> 25) | (e << 7));
+            const ch = (e & f) ^ ((~e) & g);
+            const temp1 = (h + S1 + ch + K[i] + W[i]) >>> 0;
+            const S0 = ((a >>> 2) | (a << 30)) ^ ((a >>> 13) | (a << 19)) ^ ((a >>> 22) | (a << 10));
+            const maj = (a & b) ^ (a & c) ^ (b & c);
+            const temp2 = (S0 + maj) >>> 0;
+
+            h = g;
+            g = f;
+            f = e;
+            e = (d + temp1) >>> 0;
+            d = c;
+            c = b;
+            b = a;
+            a = (temp1 + temp2) >>> 0;
+          }
+
+          H[0] = (H[0] + a) >>> 0;
+          H[1] = (H[1] + b) >>> 0;
+          H[2] = (H[2] + c) >>> 0;
+          H[3] = (H[3] + d) >>> 0;
+          H[4] = (H[4] + e) >>> 0;
+          H[5] = (H[5] + f) >>> 0;
+          H[6] = (H[6] + g) >>> 0;
+          H[7] = (H[7] + h) >>> 0;
+        }
+
+        return H.map((x) => x.toString(16).padStart(8, "0")).join("");
+      }
+
+      const QUESTIONS = [
+        {
+          id: "Q1",
+          num: 1,
+          field: "常微分方程式・超関数",
+          bodyHtml: `
+            <p>$t &lt; 0$ で $y(t) \\equiv 0$ とし、超関数の意味で次の3階線形常微分方程式を満たす解 $y(t)$ を考える。</p>
+            <div class="math-block">$$y'''(t) + 7y''(t) + 14y'(t) + 8y(t) = 13\\delta(t) - 7\\delta'(t) + 19\\delta(t - \\ln 2)$$</div>
+            <p>ここで $\\delta(t)$ はディラックのデルタ関数、$\\delta'(t)$ はその超関数微分を表す。このとき、$t = \\ln 5$ における値 $y(\\ln 5)$ を求めよ。</p>
+          `,
+          formatHtml: "既約分数 <code>p/q</code> 形式で半角入力してください（例：<code>15/4</code>）。",
+          placeholder: "例：15/4",
+          hash: "e8a83f71bd6ef6355b0eb29bbbd2543943431298f515e239e7f3ceb713b17996"
+        },
+        {
+          id: "Q2",
+          num: 2,
+          field: "複素解析・留数定理",
+          bodyHtml: `
+            <p>次の実軸上の広義積分 $I$ を評価せよ。</p>
+            <div class="math-block">$$I = \\int_{-\\infty}^{\\infty} \\frac{x^4 + 5x^2 + 3}{(x^2 + 1)^3(x^2 + 4)}\\,dx$$</div>
+            <p>この積分の値を $I = \\dfrac{p}{q}\\pi$（$p, q$ は互いに素な正の整数）と表すとき、既約分数 $\\dfrac{p}{q}$ を求めよ。</p>
+          `,
+          formatHtml: "$\\pi$ を除いた係数部分を既約分数 <code>p/q</code> 形式で半角入力してください（例：<code>7/24</code>）。",
+          placeholder: "例：7/24",
+          hash: "a88a142cc0b049b50f8cd567d3ad2118e486eeb30120cbb010bce0a70d2becb3"
+        },
+        {
+          id: "Q3",
+          num: 3,
+          field: "関数解析・フレドホルム積分方程式",
+          bodyHtml: `
+            <p>閉区間 $[0, 1]$ 上の連続関数 $u(x)$ に関する次のフレドホルム第2種積分方程式を考える。</p>
+            <div class="math-block">$$u(x) - \\int_0^1 \\left(2xt + 3x^2 t^2\\right) u(t)\\,dt = x + 1 \\qquad (0 \\le x \\le 1)$$</div>
+            <p>この方程式の一意解 $u(x)$ に対して、$u(1)$ の値を求めよ。</p>
+          `,
+          formatHtml: "既約分数 <code>p/q</code> 形式で半角入力してください。負の数の場合は分子の前にマイナスを付けてください（例：<code>-13/7</code>）。",
+          placeholder: "例：-13/7",
+          hash: "c67a9b58d865fd971d55caad9dee319569a96284a1d11d0026c3784189c348d7"
+        },
+        {
+          id: "Q4",
+          num: 4,
+          field: "線形代数・行列解析（リアプノフ方程式）",
+          bodyHtml: `
+            <p>次の2次正方行列 $A, Q$ に対して、連続時間リアプノフ方程式 $A^{\\mathsf{T}} P + P A = -Q$ を満たす実対称行列 $P$ を求めよ。</p>
+            <div class="math-block">$$A = \\begin{pmatrix} -2 &amp; 1 \\\\ -3 &amp; -1 \\end{pmatrix}, \\qquad Q = \\begin{pmatrix} 4 &amp; 1 \\\\ 1 &amp; 6 \\end{pmatrix}, \\qquad P = \\begin{pmatrix} p_{11} &amp; p_{12} \\\\ p_{12} &amp; p_{22} \\end{pmatrix}$$</div>
+            <p>3つの成分の組 $(p_{11},\\, p_{12},\\, p_{22})$ を求めよ。</p>
+          `,
+          formatHtml: "3つの既約分数（負号は先頭）をカンマ区切り <code>p11,p12,p22</code> の順で半角入力してください（例：<code>1/2,-3/4,5/6</code>）。",
+          placeholder: "例：1/2,-3/4,5/6",
+          hash: "dff5993bc906b801efbf7ca3965d5156567e7cd5842b78da4be3a88185d9548f"
+        },
+        {
+          id: "Q5",
+          num: 5,
+          field: "フーリエ解析・ソボレフ空間",
+          bodyHtml: `
+            <p>実直線 $\\mathbb{R}$ 上のソボレフ空間 $H^2(\\mathbb{R})$ において、次の微分方程式を満たす一意解 $u \\in H^2(\\mathbb{R})$ を考える。</p>
+            <div class="math-block">$$\\left(4 - \\frac{d^2}{dx^2}\\right) u(x) = e^{-3|x|} \\qquad (x \\in \\mathbb{R})$$</div>
+            <p>この解 $u$ の $H^1$ ノルムの2乗</p>
+            <div class="math-block">$$\\|u\\|_{H^1(\\mathbb{R})}^2 = \\int_{-\\infty}^{\\infty} \\left(|u(x)|^2 + |u'(x)|^2\\right) dx$$</div>
+            <p>の値を求めよ。</p>
+          `,
+          formatHtml: "既約分数 <code>p/q</code> 形式で半角入力してください（例：<code>11/120</code>）。",
+          placeholder: "例：11/120",
+          hash: "6960ebc763c1b6ba4668c857b4f6845a2341d8311669498585395ccc6302501a"
+        },
+        {
+          id: "Q6",
+          num: 6,
+          field: "確率過程・伊藤の補題 / ディンキン公式",
+          bodyHtml: `
+            <p>初期値 $W_0 = \\dfrac{1}{3}$ から出発する1次元標準ブラウン運動 $\\{W_t\\}_{t \\ge 0}$ が、開区間 $(-1, 2)$ から初めて脱出する時刻を</p>
+            <div class="math-block">$$\\tau = \\inf\\{t \\ge 0 : W_t \\notin (-1, 2)\\}$$</div>
+            <p>とする。この初到達時刻 $\\tau$ の分散 $\\operatorname{Var}(\\tau) = \\mathbb{E}[\\tau^2] - (\\mathbb{E}[\\tau])^2$ を求めよ。</p>
+          `,
+          formatHtml: "既約分数 <code>p/q</code> 形式で半角入力してください（例：<code>40/27</code>）。",
+          placeholder: "例：40/27",
+          hash: "6a7732f7b912c12d3b6a57ffa99b31ab8382829317435a38caa63e8c5fff1e86"
+        },
+        {
+          id: "Q7",
+          num: 7,
+          field: "変分法・高階オイラー＝ポアソン方程式",
+          bodyHtml: `
+            <p>境界条件 $y(0) = 0,\\; y'(0) = 1,\\; y(1) = 2,\\; y'(1) = 0$ を満たす $C^4([0, 1])$ 関数 $y(x)$ に対して、次の汎関数 $J[y]$ を最小にする極値関数を考える。</p>
+            <div class="math-block">$$J[y] = \\int_0^1 \\left( (y''(x))^2 + 12x\\,y(x) \\right) dx$$</div>
+            <p>この汎関数 $J[y]$ の最小値を求めよ。</p>
+          `,
+          formatHtml: "既約分数 <code>p/q</code> 形式で半角入力してください（例：<code>123/20</code>）。",
+          placeholder: "例：123/20",
+          hash: "124ab1aae3fe1bd6a44acd86a7e11e65071debe806d30fa276935dee1969069f"
+        },
+        {
+          id: "Q8",
+          num: 8,
+          field: "偏微分方程式・3次元ラプラス方程式",
+          bodyHtml: `
+            <p>3次元単位球 $B = \\{(r, \\theta, \\phi) : 0 \\le r &lt; 1\\}$ 上の調和関数 $\\Delta u = 0$ が、単位球面 $r = 1$ 上で次の境界条件を満たしている（$\\theta$ は極角、$\\phi$ は方位角）。</p>
+            <div class="math-block">$$u(1, \\theta, \\phi) = 5\\cos^3\\theta - 3\\cos^2\\theta + 4\\sin^2\\theta\\cos 2\\phi + 2$$</div>
+            <p>このとき、点 $(r, \\theta, \\phi) = \\left(\\dfrac{1}{3},\\, \\dfrac{\\pi}{3},\\, \\dfrac{\\pi}{6}\\right)$ における値 $u\\!\\left(\\dfrac{1}{3},\\, \\dfrac{\\pi}{3},\\, \\dfrac{\\pi}{6}\\right)$ を求めよ。</p>
+          `,
+          formatHtml: "既約分数 <code>p/q</code> 形式で半角入力してください（例：<code>43/32</code>）。",
+          placeholder: "例：43/32",
+          hash: "6e458eec1e829bfb04fc8c2043b454ba502bdc3518b02de374cb7a4841c1e5a0"
+        },
+        {
+          id: "Q9",
+          num: 9,
+          field: "有限群論・バーンサイドの補題",
+          bodyHtml: `
+            <p>正十二面体の12個の面を、4色の中から自由に選んで塗り分ける（使わない色があってもよい）。</p>
+            <p>3次元空間内の回転操作（回転対称群 $A_5$、位数 $60$）によって互いに移り合う塗り方を同一視するとき、本質的に異なる塗り分け方の総数を求めよ。</p>
+          `,
+          formatHtml: "正の整数を半角数字のみで入力してください（カンマなし、例：<code>12345</code>）。",
+          placeholder: "例：12345",
+          hash: "49ef3ab2bb3cba89fd70568d238de8513fdeefa17990531051bc3283be1ddfe0"
+        },
+        {
+          id: "Q10",
+          num: 10,
+          field: "微分幾何学・リーマン計量とガウス曲率",
+          bodyHtml: `
+            <p>$\\mathbb{R}^2$ 上に次のリーマン計量 $ds^2$ が与えられている。</p>
+            <div class="math-block">$$ds^2 = \\frac{dx^2 + dy^2}{2 + x^2 + xy + 3y^2}$$</div>
+            <p>点 $(x, y) = (2, 3)$ におけるガウス曲率 $K(2, 3)$ の値を求めよ。</p>
+          `,
+          formatHtml: "既約分数 <code>p/q</code> 形式で半角入力してください。負の数の場合は分子の前にマイナスを付けてください（例：<code>-19/12</code>）。",
+          placeholder: "例：-19/12",
+          hash: "fdd3f63b560e6920b2451fb128381ecab4426ce4ecb6a99b29931a928dccf00e"
+        }
+      ];
+
+      function loadSolvedMap() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return {};
+          const parsed = JSON.parse(raw);
+          return parsed && typeof parsed === "object" ? parsed : {};
+        } catch (e) {
+          return {};
+        }
+      }
+
+      function saveSolvedMap(map) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(map));
+        } catch (e) {}
+      }
+
+      function isSolved(solvedMap, q) {
+        return solvedMap[q.id] === q.hash;
+      }
+
+      function getSolvedCount(solvedMap) {
+        return QUESTIONS.filter((q) => isSolved(solvedMap, q)).length;
+      }
+
+      function isAllSolved(solvedMap) {
+        return getSolvedCount(solvedMap) === QUESTIONS.length;
+      }
+
+      function findFirstUnsolvedNum(solvedMap) {
+        for (const q of QUESTIONS) {
+          if (!isSolved(solvedMap, q)) return q.num;
+        }
+        return null;
+      }
+
+      function findNextUnsolvedAfter(solvedMap, currentNum) {
+        for (let num = currentNum + 1; num <= QUESTIONS.length; num++) {
+          if (!isSolved(solvedMap, QUESTIONS[num - 1])) return num;
+        }
+        for (let num = 1; num < currentNum; num++) {
+          if (!isSolved(solvedMap, QUESTIONS[num - 1])) return num;
+        }
+        return null;
+      }
+
+      function normalizeAnswer(raw, isTuple) {
+        let s = String(raw || "").trim();
+        s = s.replace(/[０-９]/g, (ch) => String.fromCharCode(ch.charCodeAt(0) - 0xFEE0));
+        s = s.replace(/[－−―ー‐]/g, "-");
+        s = s.replace(/[／⁄]/g, "/");
+        s = s.replace(/[，、]/g, ",");
+        s = s.replace(/[（]/g, "(").replace(/[）]/g, ")");
+        s = s.replace(/[\s　]+/g, "");
+        if (isTuple && s.startsWith("(") && s.endsWith(")")) {
+          s = s.slice(1, -1);
+        }
+        s = s.split(",").map((part) => part.replace(/^\+/, "")).join(",");
+        return s;
+      }
+
+      function navigateTo(paramValue) {
+        const url = new URL(window.location.href);
+        url.searchParams.set("q", String(paramValue));
+        window.location.href = url.toString();
+      }
+
+      function renderMathInApp() {
+        const el = document.getElementById("app");
+        if (!el) return;
+        const tryRender = () => {
+          if (typeof window.renderMathInElement === "function") {
+            window.renderMathInElement(el, {
+              delimiters: [
+                { left: "$$", right: "$$", display: true },
+                { left: "$", right: "$", display: false }
+              ],
+              throwOnError: false
+            });
+          }
+        };
+        if (typeof window.renderMathInElement === "function") {
+          tryRender();
+        } else {
+          window.addEventListener("load", tryRender, { once: true });
+        }
+      }
+
+      function renderReward(root) {
+        const total = QUESTIONS.length;
+        document.title = `全${total}問クリア`;
+        root.innerHTML = `
+          <header class="top-banner">
+            <div class="top-row">
+              <span class="progress-pill">全 ${total} 問クリア（${total} / ${total}）</span>
+              <span class="solved-summary">正解済み：${total} / ${total} 問</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" style="width: 100%;"></div>
+            </div>
+            <div class="prize-notice">
+              <span>🎉 全 ${total} 問すべてに正解しました！ 賞品の正体が公開されました。</span>
+            </div>
+          </header>
+
+          <section class="card">
+            <div class="reward-header">
+              <span class="reward-badge">ALL ${total} QUESTIONS SOLVED</span>
+              <h2 class="reward-title">全問正解おめでとうございます！</h2>
+              <p class="reward-sub">賞品はこちらです。</p>
+            </div>
+            <div class="reward-image-box">
+              <img src="amasake.jpg" alt="賞品：糀甘酒" />
+            </div>
+            <div class="footer-nav" style="justify-content:center;">
+              <button type="button" class="btn-ghost" id="btn-reset">記録をリセットして第1問からやり直す</button>
+            </div>
+          </section>
+        `;
+
+        document.getElementById("btn-reset").addEventListener("click", () => {
+          if (confirm("解答記録をリセットして第1問からやり直しますか？")) {
+            localStorage.removeItem(STORAGE_KEY);
+            navigateTo(1);
+          }
+        });
+      }
+
+      function renderQuestion(root, q, solvedMap) {
+        const total = QUESTIONS.length;
+        const solvedCount = getSolvedCount(solvedMap);
+        const pct = Math.round((solvedCount / total) * 100);
+        const alreadySolved = isSolved(solvedMap, q);
+        const nextUnsolvedOther = findNextUnsolvedAfter(solvedMap, q.num);
+        const skipTarget = q.num < total ? q.num + 1 : nextUnsolvedOther;
+        const canSkip = !alreadySolved && skipTarget !== null;
+
+        document.title = `第${q.num}問 / 全${total}問`;
+
+        const navButtonsHtml = QUESTIONS.map((item) => {
+          const done = isSolved(solvedMap, item);
+          const isCur = item.num === q.num;
+          const cls = `q-nav-item${done ? " solved" : ""}${isCur ? " current" : ""}`;
+          return `<button type="button" class="${cls}" data-qnum="${item.num}" title="第${item.num}問${done ? "（正解済み）" : "（未解答）"}">${done ? `${item.num}✓` : item.num}</button>`;
+        }).join("");
+
+        root.innerHTML = `
+          <header class="top-banner">
+            <div class="top-row">
+              <span class="progress-pill">第 ${q.num} 問 / 全 ${total} 問</span>
+              <span class="solved-summary">正解済み：${solvedCount} / ${total} 問</span>
+            </div>
+            <div class="progress-track" aria-label="進捗 ${solvedCount} / ${total}">
+              <div class="progress-fill" style="width: ${pct}%;"></div>
+            </div>
+            <div class="q-nav-grid" id="q-nav-grid" aria-label="問題一覧">${navButtonsHtml}</div>
+            <div class="prize-notice">
+              <span>🏆 <strong>賞品は全 ${total} 問すべてを解き終えると分かります。</strong></span>
+            </div>
+          </header>
+
+          <section class="card">
+            <div class="q-meta">
+              <div class="q-meta-left">
+                <h2 class="q-number-heading">第 ${q.num} 問</h2>
+                ${alreadySolved ? `<span class="solved-pill">✓ 正解済み</span>` : ""}
+              </div>
+              <span class="q-field-tag">${q.field}</span>
+            </div>
+
+            <div class="q-body">${q.bodyHtml}</div>
+
+            <div class="format-box">
+              <strong>回答形式：</strong>${q.formatHtml}
+            </div>
+
+            <form class="answer-form" id="answer-form" autocomplete="off">
+              <input
+                type="text"
+                id="answer-input"
+                class="answer-input"
+                placeholder="${alreadySolved ? "この問題は正解済みです" : q.placeholder}"
+                inputmode="text"
+                autocapitalize="off"
+                spellcheck="false"
+                ${alreadySolved ? "disabled" : "required"}
+              />
+              <div class="answer-actions">
+                <button type="submit" class="btn-submit" id="btn-submit" ${alreadySolved ? "disabled" : ""}>解答する</button>
+                ${!alreadySolved ? `<button type="button" class="btn-skip" id="btn-skip" ${canSkip ? "" : "disabled"} title="${canSkip ? `第${skipTarget}問へ進む` : "未解答の問題はこれだけです"}">後で解く</button>` : ""}
+              </div>
+            </form>
+
+            <div id="feedback" class="feedback" role="status" aria-live="polite"></div>
+
+            <div class="footer-nav">
+              <span>解けない問題は「後で解く」や上部の番号から飛ばして進められます。</span>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                ${alreadySolved
+                  ? `<button type="button" class="btn-ghost" id="btn-go-next">${nextUnsolvedOther !== null ? `未解答の第${nextUnsolvedOther}問へ進む →` : "賞品ページへ進む →"}</button>`
+                  : ""}
+                <button type="button" class="btn-ghost" id="btn-reset">最初からリセット</button>
+              </div>
+            </div>
+          </section>
+        `;
+
+        document.getElementById("q-nav-grid").addEventListener("click", (e) => {
+          const btn = e.target.closest(".q-nav-item");
+          if (!btn) return;
+          const targetNum = parseInt(btn.dataset.qnum || "", 10);
+          if (Number.isInteger(targetNum) && targetNum !== q.num) {
+            navigateTo(targetNum);
+          }
+        });
+
+        const skipBtn = document.getElementById("btn-skip");
+        if (skipBtn && canSkip) {
+          skipBtn.addEventListener("click", () => {
+            navigateTo(skipTarget);
+          });
+        }
+
+        const form = document.getElementById("answer-form");
+        const input = document.getElementById("answer-input");
+        const submitBtn = document.getElementById("btn-submit");
+        const fb = document.getElementById("feedback");
+
+        form.addEventListener("submit", (e) => {
+          e.preventDefault();
+          if (alreadySolved) return;
+          const normalized = normalizeAnswer(input.value, q.id === "Q4");
+          if (!normalized) {
+            fb.className = "feedback error";
+            fb.textContent = "答えを入力してください。";
+            return;
+          }
+
+          const hashed = sha256(SALT + q.id + ":" + normalized);
+          if (hashed === q.hash) {
+            solvedMap[q.id] = hashed;
+            saveSolvedMap(solvedMap);
+            input.disabled = true;
+            submitBtn.disabled = true;
+            if (skipBtn) skipBtn.disabled = true;
+            fb.className = "feedback success";
+
+            if (isAllSolved(solvedMap)) {
+              fb.textContent = `全${total}問正解です！ ページを更新して賞品を表示します…`;
+              setTimeout(() => navigateTo("reward"), 800);
+            } else {
+              const nextNum = findNextUnsolvedAfter(solvedMap, q.num);
+              fb.textContent = `正解です！ ページを更新して第${nextNum}問へ進みます…`;
+              setTimeout(() => navigateTo(nextNum), 650);
+            }
+          } else {
+            fb.className = "feedback error";
+            fb.textContent = "不正解です。計算や回答形式（既約分数・符号・カンマ区切りなど）を確認して再度入力してください。";
+            input.focus();
+            input.select();
+          }
+        });
+
+        const nextBtn = document.getElementById("btn-go-next");
+        if (nextBtn) {
+          nextBtn.addEventListener("click", () => {
+            navigateTo(nextUnsolvedOther !== null ? nextUnsolvedOther : "reward");
+          });
+        }
+
+        document.getElementById("btn-reset").addEventListener("click", () => {
+          if (confirm("解答記録をリセットして第1問からやり直しますか？")) {
+            localStorage.removeItem(STORAGE_KEY);
+            navigateTo(1);
+          }
+        });
+
+        renderMathInApp();
+      }
+
+      function init() {
+        const root = document.getElementById("app");
+        const solvedMap = loadSolvedMap();
+        const allSolved = isAllSolved(solvedMap);
+        const params = new URLSearchParams(window.location.search);
+        const qParam = params.get("q");
+
+        if (qParam === "reward") {
+          if (!allSolved) {
+            navigateTo(findFirstUnsolvedNum(solvedMap) || 1);
+            return;
+          }
+          renderReward(root);
+          return;
+        }
+
+        const reqNum = parseInt(qParam || "", 10);
+        if (!Number.isInteger(reqNum) || reqNum < 1 || reqNum > QUESTIONS.length) {
+          const target = allSolved ? "reward" : (findFirstUnsolvedNum(solvedMap) || 1);
+          const url = new URL(window.location.href);
+          url.searchParams.set("q", String(target));
+          window.history.replaceState(null, "", url.toString());
+          if (target === "reward") {
+            renderReward(root);
+          } else {
+            renderQuestion(root, QUESTIONS[target - 1], solvedMap);
+          }
+          return;
+        }
+
+        renderQuestion(root, QUESTIONS[reqNum - 1], solvedMap);
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>
